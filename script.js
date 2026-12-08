@@ -1,6 +1,7 @@
 let rock = "rock";
 let paper = "paper";
 let scissors = "scissors";
+let answer;
 
 function getComputerChoice() {
     let n = Math.random()
@@ -14,3 +15,8 @@ function getComputerChoice() {
         return scissors
     }
 }
+
+function getHumanChoice() {
+    answer = prompt("Choose: rock, paper or scissors: ")
+}
+
