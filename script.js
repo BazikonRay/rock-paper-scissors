@@ -24,4 +24,5 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     humanChoice = prompt("Choose: rock, paper or scissors: ")
+    return humanChoice.toLowerCase()
 }
