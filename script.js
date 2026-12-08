@@ -2,19 +2,23 @@ let rock = "rock";
 let paper = "paper";
 let scissors = "scissors";
 let humanChoice;
+let computerChoice;
 let humanScore = 0;
 let computerScore = 0;
 
 function getComputerChoice() {
     let n = Math.random()
     if (n < 1/3) {
-        return rock
+        computerChoice = rock
+        return computerChoice
     }
     else if (n < 2/3) {
-        return paper
+        computerChoice = paper
+        return computerChoice
     }
     else {
-        return scissors
+        computerChoice = scissors
+        return computerChoice
     }
 }
 
