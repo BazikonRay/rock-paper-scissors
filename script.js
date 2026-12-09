@@ -63,3 +63,10 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+const humanSelection = getHumanChoice()
+const computerSelection = getComputerChoice()
+
+function playGame() {
+    if humanScore || 
+    playRound(humanSelection, computerSelection)
+}
