@@ -1,7 +1,8 @@
 let rock = "rock";
 let paper = "paper";
 let scissors = "scissors";
-let humanChoice;
+let humanChoice01;
+let humanChoice02;
 let computerChoice;
 let humanScore = 0;
 let computerScore = 0;
@@ -23,8 +24,9 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    humanChoice = prompt("Choose: rock, paper or scissors: ")
-    return humanChoice.toLowerCase()
+    humanChoice01 = prompt("Choose: rock, paper or scissors: ")
+    humanChoice02 = humanChoice01.toLowerCase()
+    return humanChoice02
 }
 
 function playRound(humanChoice, computerChoice) {
@@ -63,10 +65,29 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-const humanSelection = getHumanChoice()
-const computerSelection = getComputerChoice()
-
 function playGame() {
-    if humanScore || 
-    playRound(humanSelection, computerSelection)
+    for (let i = 0; i <5; i++) {
+        let humanSelection = getHumanChoice()
+        let computerSelection = getComputerChoice()
+        playRound(humanSelection, computerSelection)
+        if (humanScore == 3) {
+            console.log("You win the game!")
+            break;
+        }
+        else if (computerScore == 3) {
+            console.log("Computer wins the game!")
+            break;
+        }
+        else if (i == 4 && humanScore > computerScore) {
+            console.log("You win the game!")
+        }
+        else if (i == 4 && humanScore < computerScore) {
+            console.log("Computer wins the game!")
+        }
+        else if (i == 4 && humanScore == computerScore) {
+            console.log("The game is a draw!")
+        }
+    }
 }
+
+playGame()
