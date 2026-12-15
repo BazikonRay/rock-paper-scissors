@@ -34,38 +34,39 @@ function getComputerChoice() {
 // }
 
 function playRound(humanChoice, computerChoice) {
+        const roundResults = document.getElementById("roundresults");
         if (humanChoice == "rock" && computerChoice == "rock") {
-            console.log("Draw!")
+            roundResults.textContent = "Draw!"
         }
         else if (humanChoice == "rock" && computerChoice =="paper") {
-            console.log("You lose! Paper beats rock")
+            roundResults.textContent = "You lose! Paper beats rock"
             computerScore++
         }
         else if (humanChoice == "rock") {
-            console.log("You win! Rock beats scissors")
+            roundResults.textContent = "You win! Rock beats scissors"
             humanScore++
         }
         else if (humanChoice == "paper" && computerChoice == "rock") {
-            console.log("You win! Paper beats rock")
+            roundResults.textContent = "You win! Paper beats rock"
             humanScore++
         }
         else if (humanChoice == "paper" && computerChoice == "paper") {
-            console.log("Draw!")
+            roundResults.textContent = "Draw!"
         }
         else if (humanChoice == "paper") {
-            console.log("You lose! Scissors beats paper")
+            roundResults.textContent = "You lose! Scissors beats paper"
             computerScore++
         }
         else if (humanChoice == "scissors" && computerChoice == "rock") {
-            console.log("You lose! Rock beats scissors") 
+            roundResults.textContent = "You lose! Rock beats scissors"
             computerScore++
         }
         else if (humanChoice == "scissors" && computerChoice == "paper") {
-            console.log("You win! Scissors beats paper")
+            roundResults.textContent = "You win! Scissors beats paper"
             humanScore++
         }
         else {
-            console.log("Draw!")
+            roundResults.textContent = "Draw!"
         }
 
 }
@@ -96,18 +97,27 @@ function playRound(humanChoice, computerChoice) {
 // }
 
 rockButton.addEventListener("click", () => {
+    if (humanScore == 5 || computerScore == 5) {
+        return;
+    }
     humanChoice01 = rock;
     computerChoice = getComputerChoice();
     playRound(humanChoice01, computerChoice);
 });
 
 paperButton.addEventListener("click", () => {
+    if (humanScore == 5 || computerScore == 5) {
+        return;
+    }
     humanChoice01 = paper;
     computerChoice = getComputerChoice();
     playRound(humanChoice01, computerChoice);
 });
 
 scissorsButton.addEventListener("click", () => {
+    if (humanScore == 5 || computerScore == 5) {
+        return;
+    }
     humanChoice01 = scissors;
     computerChoice = getComputerChoice();
     playRound(humanChoice01, computerChoice);
